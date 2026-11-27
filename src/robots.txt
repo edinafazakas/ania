@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ania-zeta.vercel.app/sitemap.xml

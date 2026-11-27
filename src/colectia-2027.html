@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Colecția 2027 — House of ANIA</title>
+<meta name="description" content="Colecția 2027 House of ANIA: rochii de mireasă sirenă, A-line, ball gown, coloană și ținute civile. Cere prețul online și programează proba în atelierul din Cluj-Napoca.">
+<link rel="canonical" href="https://ania-zeta.vercel.app/colectia-2027">
+<meta name="theme-color" content="#2A211B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="House of ANIA">
+<meta property="og:title" content="Colecția 2027 — House of ANIA">
+<meta property="og:description" content="Descoperă siluetele colecției 2027 și cere prețul oricărei rochii. Atelier couture în Cluj-Napoca, doar cu programare.">
+<meta property="og:url" content="https://ania-zeta.vercel.app/colectia-2027">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=GFS+Didot&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/o.css">
+<style>
+:root{--bone:#FDFCFA;--linen:#F6F2EC;--ink:#171311;--brown:#4A3426;--mute:#6B5A4E;--line:rgba(47,35,27,.16);
+--espresso:#171311;--wine:#4A3426;--stone:#8A847D;--amber:#8C7362;
+--didone:'GFS Didot','Didot',Georgia,serif;--didone-i:'Bodoni Moda','Didot',Georgia,serif;--serif:'Playfair Display',Georgia,serif;--body:'Cormorant Garamond',Georgia,serif;--light:'Cormorant Garamond',Georgia,serif;
+--ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,90vw);margin:0 auto}
+.label{font-size:.78rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brown)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:#111}
+.logo span{display:block}
+.logo .top{font-family:var(--didone);letter-spacing:.42em;padding-left:.42em}
+.logo .of{font-family:var(--didone-i);font-style:italic;line-height:.85}
+.logo .word{font-family:var(--didone);letter-spacing:.04em;line-height:.95}
+.links{display:flex;gap:2.2rem;text-transform:uppercase}
+.links a{position:relative}
+.links>a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:currentColor;transition:width .4s}
+.links>a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;width:30px;height:20px;position:relative;z-index:2}
+.menu-btn span{position:absolute;left:0;width:100%;height:1px;background:var(--espresso);transition:.4s}
+.menu-btn span:nth-child(1){top:4px}.menu-btn span:nth-child(2){top:14px}
+.menu-open .menu-btn span:nth-child(1){top:9px;transform:rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){top:9px;transform:rotate(-45deg)}
+.hero{padding:6rem 0 4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,6.4rem);line-height:1;letter-spacing:-.02em}
+.hero h1 em{color:var(--brown)}
+.hero p{max-width:34rem;font-size:1.2rem;color:#4e3d31}
+.hero .label,.hero h1,.hero p{opacity:0;transform:translateY(24px);animation:up 1.2s var(--out) forwards}
+.hero h1{animation-delay:.12s}.hero p{animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.filters{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:3.5rem}
+.filters button{position:relative;background:none;border:0;padding:0 0 1rem;font-family:var(--body);font-size:.86rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#7A6B5F;cursor:pointer;transition:color .3s;min-height:44px}
+.filters button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brown);transform:scaleX(0);transition:transform .5s var(--out)}
+.filters button:hover,.filters button.on{color:var(--brown)}
+.filters button.on::after{transform:scaleX(1)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2.2rem;padding-bottom:7rem}
+.card{opacity:0;transform:translateY(40px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.card.in{opacity:1;transform:none}
+.card.hide{display:none}
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;margin-bottom:1.2rem;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease),transform .6s var(--out)}
+.card.in .frame{clip-path:inset(0)}
+.card:hover .frame{transform:translateY(-6px)}
+.tone{position:absolute;inset:0}
+.num{position:absolute;top:1rem;left:1.1rem;font-family:var(--didone);font-size:.9rem;letter-spacing:.2em;color:#8A7A6D}
+.tag{position:absolute;top:1rem;right:1rem;background:var(--bone);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;color:var(--brown)}
+@property --draw{syntax:'<number>';inherits:true;initial-value:0}
+symbol path,symbol circle{stroke-dasharray:1;stroke-dashoffset:var(--draw)}
+svg.gown{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:82%;width:auto;--draw:1;transition:--draw 2.6s cubic-bezier(.45,.05,.2,1),transform 1s var(--out)}
+.card.in svg.gown{--draw:0;transition-delay:.5s}
+.card:hover svg.gown{transform:translateX(-50%) translateY(-8px)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2}
+.meta{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#7A6B5F;margin:.2rem 0 1rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border:1px solid var(--ink);border-radius:999px;font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:transparent;color:var(--ink);cursor:pointer;transition:color .4s,border-color .4s;min-height:44px}
+.btn::before{content:"";position:absolute;inset:0;background:var(--brown);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--bone);border-color:var(--brown)}
+.btn.solid{background:var(--ink);color:var(--bone)}
+.cta{background:#2A211B;color:#F4EEE6;text-align:center;padding:6rem 0}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.1;margin:1rem 0 2rem}
+.cta h2 em{color:#D9CDBF}
+.cta .label{color:#CDBFAE}
+.cta .btn{border-color:rgba(244,238,230,.6);color:#F4EEE6}
+.cta .btn::before{background:#F4EEE6}
+.cta .btn:hover{color:#2A211B}
+.cfoot{background:#120F0D;color:#d8ccbd;padding:4.5rem 0 2.5rem}
+.cfoot .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;font-size:1rem}
+.cfoot h5{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:#D9CDBF;font-weight:600;margin-bottom:1rem}
+.cfoot p+p{margin-top:.3rem}
+.cfoot a:hover{color:var(--bone)}
+.cfoot .copy{margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid rgba(243,238,230,.15);font-size:.82rem;letter-spacing:.14em;color:#9b8b7c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:1.2rem;background:rgba(23,19,17,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{background:var(--bone);width:min(520px,100%);padding:2.6rem 2.4rem;border-radius:6px;position:relative;transform:translateY(30px);transition:transform .6s var(--out);max-height:92vh;overflow:auto}
+.modal.open .sheet{transform:none}
+.close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--ink)}
+.sheet h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1;margin:.6rem 0 .6rem}
+.sheet p.lead{color:#5e4a3c;margin-bottom:1.6rem}
+.sheet .field{margin-bottom:1.2rem}
+.sheet .field label{display:block;font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--brown);margin-bottom:.3rem}
+.sheet .field input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(47,35,27,.35);padding:.5rem 0;font-family:var(--body);font-size:1.15rem;color:var(--ink);outline:none;border-radius:0}
+.sheet .field input:focus{border-color:var(--brown)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:#5e4a3c;margin:1rem 0 1.6rem}
+.check input{margin-top:.35rem;accent-color:#4A3426;width:18px;height:18px}
+.check a{text-decoration:underline;text-underline-offset:3px}
+.done{display:none;text-align:center;padding:1rem 0}
+.done h3{margin-bottom:.8rem}
+.demo{display:inline-block;margin-top:1.2rem;font-size:.82rem;color:#7A6B5F;border:1px dashed #BFB3A6;padding:.5rem .9rem;border-radius:4px}
+.err{color:#8B3A2B;font-size:.9rem;min-height:1.2rem}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr;gap:2.4rem 1.2rem}.hero{padding:4rem 0 3rem}
+  .menu-btn{display:block}
+  .links{position:fixed;inset:0;background:var(--bone);color:var(--espresso);flex-direction:column;justify-content:center;align-items:center;gap:2rem;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .5s;z-index:1}
+  .menu-open .links{opacity:1;pointer-events:auto}
+  .page-head .logo{position:relative;z-index:2}
+  .cfoot .grid4{grid-template-columns:1fr 1fr}
+  .cfoot{padding-bottom:6rem}
+}
+@media (max-width:540px){.grid{grid-template-columns:1fr}.filters{gap:1.2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.hero .label,.hero h1,.hero p{opacity:1;transform:none}.frame{clip-path:none}svg.gown{--draw:0}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-column" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M76 66 Q100 58 124 66 L119 120 Q100 128 81 120 Z"/><path pathLength="1" d="M81 120 Q78 200 72 300 Q68 370 62 418 L138 418 Q132 370 128 300 Q122 200 119 120"/><path pathLength="1" d="M100 128 L100 418" opacity=".35"/><path pathLength="1" d="M76 66 L66 120 L70 168 M124 66 L134 120 L130 168" opacity=".7"/></g></symbol>
+<symbol id="g-mermaid" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M72 62 L128 62 L120 120 Q100 126 80 120 Z"/><path pathLength="1" d="M80 120 Q74 190 84 250 Q88 280 80 300 Q50 360 26 418 L174 418 Q150 360 120 300 Q112 280 116 250 Q126 190 120 120"/><path pathLength="1" d="M84 300 Q70 360 58 418 M116 300 Q130 360 142 418 M100 300 L100 418" opacity=".35"/><path pathLength="1" d="M72 62 L58 140 M128 62 L142 140" opacity=".6"/></g></symbol>
+<symbol id="g-ball" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M74 66 Q100 76 126 66 L120 126 L100 136 L80 126 Z"/><path pathLength="1" d="M80 126 Q40 200 22 300 Q10 380 6 418 L194 418 Q190 380 178 300 Q160 200 120 126"/><path pathLength="1" d="M70 160 Q50 300 44 418 M100 136 L100 418 M130 160 Q150 300 156 418" opacity=".3"/><path pathLength="1" d="M74 66 Q56 80 52 112 Q50 140 60 150 M126 66 Q144 80 148 112 Q150 140 140 150" opacity=".6"/></g></symbol>
+<symbol id="g-aline" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M78 64 Q100 74 122 64 L118 122 Q100 128 82 122 Z"/><path pathLength="1" d="M78 64 Q60 76 54 120 Q52 150 60 160 M122 64 Q140 76 146 120 Q148 150 140 160" opacity=".6"/><path pathLength="1" d="M82 122 Q60 250 30 418 L170 418 Q140 250 118 122"/><path pathLength="1" d="M92 128 Q76 280 64 418 M108 128 Q124 280 136 418" opacity=".35"/></g></symbol>
+<symbol id="g-civil" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M70 64 Q100 58 130 64 L134 116 Q100 122 66 116 Z"/><path pathLength="1" d="M70 64 L56 150 M130 64 L144 150"/><path pathLength="1" d="M78 130 L122 130 L132 300 L68 300 Z"/><path pathLength="1" d="M86 300 L84 418 M114 300 L116 418" opacity=".7"/></g></symbol>
+</defs></svg>
+
+<header class="page-head">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="House of ANIA, pagina principală"><span class="top">HOUSE</span><span class="of">of</span><span class="word" aria-hidden="true">ΛNIΛ</span></a>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="/#atelier">Atelier</a>
+      <div class="dd" id="dd">
+        <button class="dd-btn cur" type="button" aria-expanded="false" aria-controls="ddMenu">Colecția <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="dd-menu" id="ddMenu">
+          <a href="/colectia-2027" aria-current="page"><b>Colecția 2027<span class="new">Nou</span></b><small>Toate modelele, filtrate după siluetă</small></a>
+          <a href="/#colectie"><b>Siluete</b><small>Sirenă, coloană, ball gown</small></a>
+        </div>
+      </div>
+      <a href="/#proces">Pașii</a>
+      <a href="/#intrebari">Întrebări</a>
+      <a href="/#programare">Programare</a>
+      <a href="/#locatie">Locație</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Meniu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="label">House of ANIA · Cluj-Napoca</div>
+    <h1>Colecția <em>2027</em></h1>
+    <p>Descoperă siluetele colecției și cere prețul oricărei rochii. Primești răspunsul pe e-mail, iar proba o programezi direct în atelier.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="filters" role="tablist" aria-label="Filtrează după siluetă">
+      <button class="on" data-f="all" role="tab" aria-selected="true">Toate</button>
+      <button data-f="sirena" role="tab" aria-selected="false">Sirenă</button>
+      <button data-f="aline" role="tab" aria-selected="false">A-line</button>
+      <button data-f="ball" role="tab" aria-selected="false">Ball gown</button>
+      <button data-f="coloana" role="tab" aria-selected="false">Coloană</button>
+      <button data-f="civil" role="tab" aria-selected="false">Civil</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-cat="sirena"><div class="frame"><div class="tone" style="background:#EFEBE5"></div><span class="num">01</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-mermaid"/></svg></div><h3>Model 01</h3><div class="meta">Sirenă · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 01">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="aline"><div class="frame"><div class="tone" style="background:#E6DFD6"></div><span class="num">02</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-aline"/></svg></div><h3>Model 02</h3><div class="meta">A-line · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 02">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="ball"><div class="frame"><div class="tone" style="background:#ECE8E2"></div><span class="num">03</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-ball"/></svg></div><h3>Model 03</h3><div class="meta">Ball gown · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 03">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="coloana"><div class="frame"><div class="tone" style="background:#E2DBD2"></div><span class="num">04</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-column"/></svg></div><h3>Model 04</h3><div class="meta">Coloană · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 04">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="sirena"><div class="frame"><div class="tone" style="background:#E9E3DA"></div><span class="num">05</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-mermaid"/></svg></div><h3>Model 05</h3><div class="meta">Sirenă · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 05">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="ball"><div class="frame"><div class="tone" style="background:#EFEBE5"></div><span class="num">06</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-ball"/></svg></div><h3>Model 06</h3><div class="meta">Ball gown · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 06">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="aline"><div class="frame"><div class="tone" style="background:#E2DBD2"></div><span class="num">07</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-aline"/></svg></div><h3>Model 07</h3><div class="meta">A-line · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 07">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="civil"><div class="frame"><div class="tone" style="background:#E6DFD6"></div><span class="num">08</span><span class="tag">Civil</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-civil"/></svg></div><h3>Model 08</h3><div class="meta">Ținută civilă · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 08">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+      <article class="card" data-cat="coloana"><div class="frame"><div class="tone" style="background:#ECE8E2"></div><span class="num">09</span><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-column"/></svg></div><h3>Model 09</h3><div class="meta">Coloană · Siluetă ilustrativă</div><div class="actions"><button class="btn solid" data-price="Model 09">Cere prețul</button><a class="btn" href="/#programare">Probă</a></div></article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="label">Doar cu programare</div>
+      <h2>Rochia potrivită<br><em>se descoperă pe viu.</em></h2>
+      <a class="btn" href="/#programare">Programează o probă →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="cfoot">
+  <div class="wrap">
+    <div class="grid4">
+      <div><h5>Atelier</h5><p>Str. Bobâlnei 43<br>Cluj-Napoca<br>Doar cu programare</p></div>
+      <div><h5>Contact</h5><p><a href="tel:+40744155767">0744 155 767</a></p><p><a href="https://www.instagram.com/houseofania_/" target="_blank" rel="noopener">Instagram @houseofania_</a></p></div>
+      <div><h5>Colecția</h5><p><a href="/colectia-2027">Colecția 2027</a></p><p><a href="/#colectie">Siluete</a></p></div>
+      <div><h5>Programare</h5><p><a href="/#programare">Programează o vizită</a></p><p><a href="/#intrebari">Întrebări frecvente</a></p></div>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> House of ANIA · Rochii de mireasă · Cluj-Napoca</span><a href="/confidentialitate">Politica de confidențialitate</a></div>
+  </div>
+</footer>
+<nav class="mbar" id="mbar" aria-label="Contact rapid"><a href="tel:+40744155767">Sună</a><a class="solid" href="/#programare">Programează</a></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="close" id="mClose" aria-label="Închide">×</button>
+    <form id="pForm" novalidate>
+      <div class="label" id="mDress">Model 01</div>
+      <h3 id="mTitle">Cere prețul</h3>
+      <p class="lead">Lasă-ne numele și adresa de e-mail. Îți trimitem prețul rochiei automat, în câteva minute.</p>
+      <div class="field"><label for="pName">Nume</label><input id="pName" autocomplete="name" required></div>
+      <div class="field"><label for="pEmail">E-mail</label><input id="pEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="pDate">Data nunții (opțional)</label><input id="pDate" type="month"></div>
+      <label class="check"><input type="checkbox" id="pOk"> <span>Sunt de acord ca datele mele să fie folosite pentru a primi prețul, conform <a href="/confidentialitate" target="_blank">politicii de confidențialitate</a>.</span></label>
+      <div class="err" id="pErr" aria-live="polite"></div>
+      <button class="btn solid" type="submit">Trimite-mi prețul →</button>
+    </form>
+    <div class="done" id="pDone" aria-live="polite">
+      <div class="label">Mulțumim</div>
+      <h3>Verifică-ți e-mailul</h3>
+      <p>Prețul rochiei <b id="dDress">Model 01</b> a fost trimis la <b id="dEmail"></b>.</p>
+      <span class="demo">Demo: în versiunea finală e-mailul se trimite automat.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('menuBtn').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelectorAll('#links > a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu-open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%3)*0.12+'s';io.observe(c)});
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});
+  b.classList.add('on');b.setAttribute('aria-selected','true');
+  const f=b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>{
+    const show=f==='all'||c.dataset.cat===f;
+    c.classList.toggle('hide',!show);
+    if(show){c.classList.remove('in');c.style.transitionDelay='0s';requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')))}
+  });
+}));
+const modal=document.getElementById('modal'),form=document.getElementById('pForm'),done=document.getElementById('pDone');
+let dress='';
+document.querySelectorAll('[data-price]').forEach(b=>b.addEventListener('click',()=>{
+  dress=b.dataset.price;document.getElementById('mDress').textContent=dress;
+  form.reset();form.style.display='';done.style.display='none';document.getElementById('pErr').textContent='';
+  modal.classList.add('open');setTimeout(()=>document.getElementById('pName').focus(),300);
+}));
+const close=()=>modal.classList.remove('open');
+document.getElementById('mClose').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('pName').value.trim(),m=document.getElementById('pEmail').value.trim(),ok=document.getElementById('pOk').checked;
+  const err=document.getElementById('pErr');
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Completează numele și o adresă de e-mail validă.';return}
+  if(!ok){err.textContent='Bifează acordul GDPR ca să-ți putem trimite prețul.';return}
+  document.getElementById('dDress').textContent=dress;document.getElementById('dEmail').textContent=m;
+  form.style.display='none';done.style.display='block';
+});
+</script>
+<script src="/o.js"></script>
+</body>
+</html>
