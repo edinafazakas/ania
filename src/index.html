@@ -212,11 +212,9 @@
       <p class="b2-lead">Atelierul primește mirese doar cu programare, pe strada Bobâlnei 43, Cluj-Napoca. Completează formularul și te vom contacta pentru confirmare, sau sună la <a href="tel:+40744155767">0744 155 767</a>.</p>
       <form id="bookForm" novalidate>
       <div class="field"><label for="n">Nume</label><input id="n" required autocomplete="name"></div>
-      <div class="field"><label for="t">Telefon</label><input id="t" type="tel" required autocomplete="tel"></div>
-      <div class="field"><label for="e">E-mail</label><input id="e" type="email" autocomplete="email"></div>
-      <div class="field"><label for="w">Data nunții</label><input id="w" type="date"></div>
+      <div class="field"><label for="e">E-mail</label><input id="e" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="w">Data nunții (opțional)</label><input id="w" type="date"></div>
       <div class="field"><label for="d">Data probei</label><input id="d" type="date" required></div>
-      <div class="field full"><label for="m">Ceva ce ar trebui să știm?</label><textarea id="m"></textarea></div>
       <div class="form-foot">
         <small>Prin trimitere ești de acord cu prelucrarea datelor pentru programare, conform <a href="/confidentialitate">politicii de confidențialitate</a>.</small>
         <div class="form-btns">
@@ -290,7 +288,7 @@ const today=new Date().toISOString().split('T')[0];
 document.getElementById('d').min=today;document.getElementById('w').min=today;
 document.getElementById('bookForm').addEventListener('submit',ev=>{
   ev.preventDefault();
-  let ok=true;['n','t','d'].forEach(id=>{const i=document.getElementById(id),bad=!i.value.trim();i.style.borderColor=bad?'#a0522d':'';if(bad)ok=false});
+  let ok=true;['n','e','d'].forEach(id=>{const i=document.getElementById(id),v=i.value.trim(),bad=!v||(id==='e'&&!/^\S+@\S+\.\S+$/.test(v));i.style.borderColor=bad?'#a0522d':'';if(bad)ok=false});
   if(!ok)return;
   ev.target.querySelectorAll('.field,.form-foot').forEach(x=>x.style.display='none');
   document.getElementById('thanks').style.display='block';
