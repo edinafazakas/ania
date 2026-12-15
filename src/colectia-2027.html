@@ -332,6 +332,7 @@ svg.gown{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:8
       <div class="field"><label for="pEmail">E-mail</label><input id="pEmail" type="email" autocomplete="email" required></div>
       <div class="field"><label for="pDate">Data nunții (opțional)</label><input id="pDate" type="month"></div>
       <label class="check"><input type="checkbox" id="pOk"> <span>Sunt de acord ca datele mele să fie folosite pentru a primi prețul, conform <a href="/confidentialitate" target="_blank">politicii de confidențialitate</a>.</span></label>
+      <input type="text" id="pWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="err" id="pErr" aria-live="polite"></div>
       <button class="btn solid" type="submit">Trimite-mi prețul →</button>
     </form>
@@ -344,24 +345,6 @@ svg.gown{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:8
   </div>
 </div>
 
-<!-- EmailJS: sends the "Cere prețul" e-mails (https://www.emailjs.com) -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
-<script>
-/* =========================================================
-   E-MAIL SETTINGS (EmailJS) — fill these in once, from your EmailJS account:
-     PUBLIC_KEY       : Account → General → Public Key
-     SERVICE_ID       : Email Services → your Gmail service → Service ID
-     TEMPLATE_CLIENT  : the template sent TO THE BRIDE (with the price)
-     TEMPLATE_ATELIER : the template sent TO THE ATELIER (notification)
-   While PUBLIC_KEY is empty, the form only shows the demo message.
-   ========================================================= */
-const EMAILJS = {
-  PUBLIC_KEY:       '',
-  SERVICE_ID:       '',
-  TEMPLATE_CLIENT:  '',
-  TEMPLATE_ATELIER: '',
-};
-</script>
 <script>
 /* =========================================================
    THE DRESSES — edit this list to change the collection.
@@ -369,8 +352,8 @@ const EMAILJS = {
      name   : shown under the photo
      cat    : filter key: sirena | aline | ball | coloana
      sil    : silhouette name shown on the page
-     price  : the price sent by e-mail when someone clicks "Cere prețul"
-              (e.g. '12.500 lei' or 'de la 9.000 lei'). It is NOT shown on the page.
+     (prices are NOT here: they live in src/api/_prices.js, on the server,
+      so nobody can read them in the page code)
      short  : one line under the photo
      desc   : full description in the detail panel
               (one string per paragraph)
@@ -383,39 +366,39 @@ const EMAILJS = {
    The texts below are EXAMPLES: replace them with the real ones.
    ========================================================= */
 const DRESSES = [
-  { price:'', name:'Model 01', cat:'sirena', sil:'Sirenă',
+  { name:'Model 01', cat:'sirena', sil:'Sirenă',
     short:'Rochie sirenă din dantelă, fără bretele, cu trenă din dantelă.',
     desc:['O rochie sirenă din dantelă florală, care urmează linia corpului și se deschide într-o trenă amplă din dantelă.',
           'Decolteul fără bretele este conturat de o margine fină din dantelă. În fotografii, rochia este stilizată cu mănuși lungi și o bonetă din dantelă.'],
     full:3, photos:['/rochii/01-1.jpg','/rochii/01-2.jpg','/rochii/01-3.jpg'] },
-  { price:'', name:'Model 02', cat:'ball', sil:'Ball gown',
+  { name:'Model 02', cat:'ball', sil:'Ball gown',
     short:'Ball gown din satin, cu corset și mâneci lungi din dantelă.',
     desc:['Un ball gown cu fustă amplă din satin și o trenă lungă, spectaculoasă.',
           'Corsetul structurat este completat de un volan din dantelă așezat pe umeri și de mâneci lungi, evazate, din dantelă.'],
     full:2, photos:['/rochii/02-1.jpg','/rochii/02-2.jpg','/rochii/02-3.jpg'] },
-  { price:'', name:'Model 03', cat:'ball', sil:'Ball gown',
+  { name:'Model 03', cat:'ball', sil:'Ball gown',
     short:'Ball gown din satin, cu volan din dantelă pe umeri.',
     desc:['Corset structurat, fustă amplă din satin și o trenă lungă care se așterne în urma miresei.',
           'Volanul din dantelă purtat pe umeri și mânecile din dantelă îi dau un aer romantic.'],
     full:2, photos:['/rochii/03-1.jpg','/rochii/03-2.jpg','/rochii/03-3.jpg'] },
-  { price:'', name:'Model 04', cat:'coloana', sil:'Coloană',
+  { name:'Model 04', cat:'coloana', sil:'Coloană',
     short:'Linie dreaptă și curată, de la umeri până la poale.',
     desc:['O siluetă coloană, dreaptă și minimalistă, care cade lin de la umeri până la poale.',
           'Eleganță discretă, pentru un look modern.'],
     photos:[] },
-  { price:'', name:'Model 05', cat:'sirena', sil:'Sirenă',
+  { name:'Model 05', cat:'sirena', sil:'Sirenă',
     short:'Sirenă cu talie marcată și trenă lungă.',
     desc:['O variantă de sirenă cu talia marcată și o trenă lungă, pentru ceremonii festive.'],
     photos:[] },
-  { price:'', name:'Model 06', cat:'ball', sil:'Ball gown',
+  { name:'Model 06', cat:'ball', sil:'Ball gown',
     short:'Volum generos și linii clasice.',
     desc:['Un ball gown cu volum generos și linii clasice, gândit pentru ceremonii ample.'],
     photos:[] },
-  { price:'', name:'Model 07', cat:'aline', sil:'A-line',
+  { name:'Model 07', cat:'aline', sil:'A-line',
     short:'A-line lejer, ușor de purtat toată ziua.',
     desc:['O rochie A-line lejeră și luminoasă, ușor de purtat de la ceremonie până la petrecere.'],
     photos:[] },
-  { price:'', name:'Model 08', cat:'coloana', sil:'Coloană',
+  { name:'Model 08', cat:'coloana', sil:'Coloană',
     short:'Coloană minimalistă, cu spatele pus în valoare.',
     desc:['O siluetă coloană minimalistă, care pune în valoare linia spatelui.'],
     photos:[] },
@@ -562,25 +545,21 @@ form.addEventListener('submit', e=>{
     document.getElementById('dDress').textContent = dress; document.getElementById('dEmail').textContent = m;
     form.style.display = 'none'; done.style.display = 'block';
   };
-  // Not set up yet → just show the demo message
-  if (!EMAILJS.PUBLIC_KEY || !window.emailjs) { showDone(); return; }
-
-  // Set up → send two e-mails: the price to the bride + a notification to the atelier
-  const d = DRESSES.find(x => x.name === dress) || {};
-  const wedding = document.getElementById('pDate').value || 'nespecificată';
+  // Send through the server function (src/api/price.js):
+  // the price goes to the bride, a notification goes to the atelier.
   const btn = form.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = 'Se trimite…'; err.textContent = '';
-  const params = {
-    to_name: n, to_email: m, dress: dress,
-    price: d.price || 'îl primești în curând de la atelier',
-    wedding_date: wedding,
-  };
-  Promise.all([
-    emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_CLIENT, params, { publicKey: EMAILJS.PUBLIC_KEY }),
-    emailjs.send(EMAILJS.SERVICE_ID, EMAILJS.TEMPLATE_ATELIER, params, { publicKey: EMAILJS.PUBLIC_KEY }),
-  ]).then(() => {
-    document.querySelector('#pDone .demo').hidden = true;
-    showDone();
+  fetch('/api/price', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: n, email: m, dress, consent: ok,
+      wedding: document.getElementById('pDate').value,
+      website: document.getElementById('pWeb').value }),
+  }).then(r => {
+    if (r.ok) { document.querySelector('#pDone .demo').hidden = true; showDone(); return; }
+    if (r.status === 503) { showDone(); return; }          // e-mail not set up yet → demo message
+    err.textContent = r.status === 429
+      ? 'Ai trimis deja mai multe cereri. Încearcă din nou mai târziu sau sună la 0744 155 767.'
+      : 'Nu am putut trimite e-mailul. Încearcă din nou sau sună la 0744 155 767.';
   }).catch(() => {
     err.textContent = 'Nu am putut trimite e-mailul. Încearcă din nou sau sună la 0744 155 767.';
   }).finally(() => { btn.disabled = false; btn.textContent = 'Trimite-mi prețul →'; });
