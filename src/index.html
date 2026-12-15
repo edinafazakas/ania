@@ -215,6 +215,8 @@
       <div class="field"><label for="e">E-mail</label><input id="e" type="email" required autocomplete="email"></div>
       <div class="field"><label for="w">Data nunții (opțional)</label><input id="w" type="date"></div>
       <div class="field"><label for="d">Data probei</label><input id="d" type="date" required></div>
+      <input type="text" id="bWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p id="bErr" aria-live="polite" style="grid-column:1/-1;color:#8B3A2B;font-size:.95rem;min-height:1.2rem;margin:0"></p>
       <div class="form-foot">
         <small>Prin trimitere ești de acord cu prelucrarea datelor pentru programare, conform <a href="/confidentialitate">politicii de confidențialitate</a>.</small>
         <div class="form-btns">
@@ -286,12 +288,23 @@ const onScroll=()=>{
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const today=new Date().toISOString().split('T')[0];
 document.getElementById('d').min=today;document.getElementById('w').min=today;
+// No fitting dates in the past
+{const t=new Date(),iso=new Date(t.getTime()-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);document.getElementById('d').min=iso;}
+// "Programează o probă": sends the request to the atelier's e-mail (src/api/booking.js)
 document.getElementById('bookForm').addEventListener('submit',ev=>{
   ev.preventDefault();
+  const f=ev.target,err=document.getElementById('bErr'),btn=f.querySelector('button[type=submit]'),val=id=>document.getElementById(id).value.trim();
   let ok=true;['n','e','d'].forEach(id=>{const i=document.getElementById(id),v=i.value.trim(),bad=!v||(id==='e'&&!/^\S+@\S+\.\S+$/.test(v));i.style.borderColor=bad?'#a0522d':'';if(bad)ok=false});
-  if(!ok)return;
-  ev.target.querySelectorAll('.field,.form-foot').forEach(x=>x.style.display='none');
-  document.getElementById('thanks').style.display='block';
+  if(!ok){err.textContent='Completează numele, o adresă de e-mail validă și data probei.';return}
+  const fail=()=>{err.innerHTML='Nu am putut trimite cererea. Te rugăm să ne suni la <a href="tel:+40744155767" style="text-decoration:underline">0744 155 767</a>.'};
+  btn.disabled=true;err.textContent='';
+  fetch('/api/booking',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name:val('n'),email:val('e'),fitting:val('d'),wedding:val('w'),website:document.getElementById('bWeb').value})})
+  .then(r=>{
+    if(r.ok){f.querySelectorAll('.field,.form-foot').forEach(x=>x.style.display='none');err.textContent='';document.getElementById('thanks').style.display='block';return}
+    if(r.status===429){err.innerHTML='Ai trimis deja mai multe cereri. Pentru o programare rapidă, sună la <a href="tel:+40744155767" style="text-decoration:underline">0744 155 767</a>.';return}
+    fail();
+  }).catch(fail).finally(()=>{btn.disabled=false});
 });
 const prog=document.createElement('div');prog.className='progress';body.appendChild(prog);
 const big=document.querySelector('.st-text');
