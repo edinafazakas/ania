@@ -515,8 +515,9 @@ document.querySelectorAll('#links > a').forEach(a=>a.onclick = () => document.bo
 /* 7) "Cere prețul" form */
 const modal = document.getElementById('modal'), form = document.getElementById('pForm'), done = document.getElementById('pDone');
 let dress = '';
+const doneHTML = done.innerHTML;   // the "thank you" panel, restored each time
 function openPrice(name){
-  dress = name; document.getElementById('mDress').textContent = name;
+  dress = name; done.innerHTML = doneHTML; document.getElementById('mDress').textContent = name;
   form.reset(); form.style.display = ''; done.style.display = 'none'; document.getElementById('pErr').textContent = '';
   modal.classList.add('open'); setTimeout(()=>document.getElementById('pName').focus(), 300);
 }
@@ -555,7 +556,13 @@ form.addEventListener('submit', e=>{
       wedding: document.getElementById('pDate').value,
       website: document.getElementById('pWeb').value }),
   }).then(r => {
-    if (r.ok) { document.querySelector('#pDone .demo').hidden = true; showDone(); return; }
+    if (r.ok) return r.json().catch(() => ({})).then(j => {
+      done.querySelector('.demo').remove(); showDone();
+      if (j.bride === false) {                 // atelier got the request, the bride's e-mail did not go out
+        document.querySelector('#pDone h3').textContent = 'Am primit cererea ta';
+        document.querySelector('#pDone p').textContent = 'Îți trimitem personal prețul pentru ' + dress + ', în cel mai scurt timp.';
+      }
+    });
     if (r.status === 503) { showDone(); return; }          // e-mail not set up yet → demo message
     err.textContent = r.status === 429
       ? 'Ai trimis deja mai multe cereri. Încearcă din nou mai târziu sau sună la 0744 155 767.'

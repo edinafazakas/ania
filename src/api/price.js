@@ -114,16 +114,17 @@ module.exports = async (req, res) => {
   if (tooMany(ip)) return res.status(429).json({ error: 'too_many' });
 
   const price = PRICES[dress];
-  try {
-    const bride = brideEmail({ name, dress, price });
-    const atelier = atelierEmail({ name, email, dress, price, wedding });
-    await Promise.all([
-      send(RESEND_API_KEY, { from: FROM, to: [email], reply_to: ATELIER_EMAIL, ...bride }),
-      send(RESEND_API_KEY, { from: FROM, to: [ATELIER_EMAIL], reply_to: email, ...atelier }),
-    ]);
-    return res.status(200).json({ ok: true });
-  } catch (e) {
-    console.error(e);
-    return res.status(502).json({ error: 'send_failed' });
-  }
+  const bride = brideEmail({ name, dress, price });
+  const atelier = atelierEmail({ name, email, dress, price, wedding });
+  // Sent separately: if the bride's e-mail fails (e.g. Resend still in test mode,
+  // or a typo in her address), the atelier still gets the request.
+  const [b1, a1] = await Promise.allSettled([
+    send(RESEND_API_KEY, { from: FROM, to: [email], reply_to: ATELIER_EMAIL, ...bride }),
+    send(RESEND_API_KEY, { from: FROM, to: [ATELIER_EMAIL], reply_to: email, ...atelier }),
+  ]);
+  if (b1.status === 'rejected') console.error('bride e-mail:', b1.reason);
+  if (a1.status === 'rejected') console.error('atelier e-mail:', a1.reason);
+  if (b1.status === 'fulfilled') return res.status(200).json({ ok: true, bride: true });
+  if (a1.status === 'fulfilled') return res.status(200).json({ ok: true, bride: false });
+  return res.status(502).json({ error: 'send_failed' });
 };
