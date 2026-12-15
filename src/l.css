@@ -1,0 +1,232 @@
+/* =========================================================
+   LAYOUT REFRESH (l.css)
+   Editorial fashion-site layout, inspired by conceptoline.com
+   and divine.ro:
+     - light header, logo always centered, links left, actions right
+     - full-height hero with a "Scroll" cue
+     - uniform portrait product grid with small uppercase names
+     - two large category tiles (Mireasă / Civil)
+   Loaded AFTER a.css and o.css, so rules here win.
+   Delete the <link> to this file in index.html to undo the layout.
+   ========================================================= */
+
+/* ---------- Header: links | logo | actions ---------- */
+/* Always a light bar with the logo visible in the middle (like divine.ro),
+   instead of a transparent bar over the hero */
+header,header:not(.scrolled){background:rgba(253,252,250,.97);border-bottom:1px solid var(--line)}
+header:not(.scrolled) .logo{opacity:1;pointer-events:auto}
+header:not(.scrolled) .links,header:not(.scrolled) .nav-r{color:var(--espresso)}
+header:not(.scrolled) .menu-btn span{background:var(--espresso)}
+
+/* 3-column grid: equal side columns keep the logo exactly centered */
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.nav .links{grid-column:1;grid-row:1;gap:1.8rem;font-size:.68rem}
+.nav .logo{grid-column:2;grid-row:1}
+header .logo{transform-origin:center center}   /* shrink toward the middle, not the left */
+.nav-r{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:1.6rem;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:color .5s}
+.nav-r .btn{padding:.6rem 1.2rem;font-size:.62rem}
+/* Menu items that only show in the mobile menu */
+.only-m{display:none}
+
+/* Narrower desktops: tighter spacing; drop "Contact" just above tablet size so everything fits */
+@media (max-width:1150px){
+  .nav .links{gap:1.2rem}
+}
+@media (max-width:1000px){
+  .nav-r .contact{display:none}
+}
+@media (max-width:1100px){
+  .nav .links{gap:.9rem;letter-spacing:.1em}
+  .nav-r{gap:.9rem}
+}
+
+/* ---------- Hero ---------- */
+.hero2{min-height:100svh;padding:11rem 0 6rem}
+/* Optional hero PHOTO.
+   Put a file named hero.jpg in src/ and the script in index.html adds .has-photo.
+   Then the photo fills the first screen, with the big logo in its
+   bottom-right corner, and the rest of the hero text moves into a
+   dark band right under the photo. */
+.hero2.has-photo{--hh:84px;--ph:calc(100svh - var(--hh));display:block;place-items:normal;min-height:0;padding:var(--hh) 0 0;text-align:center}
+/* the bottom of the photo fades softly into the dark band below (no hard edge) */
+.hero2.has-photo::before{content:"";display:block;width:100%;height:var(--ph);background:linear-gradient(180deg,rgba(42,33,27,0) 62%,rgba(42,33,27,.55) 84%,#2A211B 100%),#2A211B url(/hero.jpg) center 62%/cover no-repeat}
+.hero2.has-photo .h2-inner{padding:1.2rem 0 3.4rem}   /* compact band under the photo */
+.hero2.has-photo .h2-panel,.hero2.has-photo .scroll-cue{display:none}
+/* The big HOUSE of ΛNIΛ logo sits ON the photo, in its bottom-right corner.
+   (.h2-inner starts right under the photo, so "bottom:100%" = the photo's bottom edge) */
+.hero2.has-photo .h2-title{position:absolute;right:0;bottom:calc(100% + 2.2rem);margin:0;color:#F4EEE6;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero2.has-photo .h2-title .t1{font-size:clamp(1rem,1.9vw,1.6rem)}
+.hero2.has-photo .h2-title .t2{font-size:clamp(1.5rem,3vw,2.5rem)}
+.hero2.has-photo .h2-title .t3{font-size:clamp(4.2rem,10vw,9rem)}
+.hero2.has-photo .h2-top{margin-bottom:.6rem}
+.hero2.has-photo .h2-row{margin:0 0 1.6rem}
+@media (max-width:900px){.hero2.has-photo{--hh:78px}}
+@media (max-width:600px){.hero2.has-photo .h2-title{bottom:calc(100% + 2.6rem)}}
+
+/* "Scroll" label with a thin line that a light streak runs down */
+.scroll-cue{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.58rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#CDBFAE;opacity:0}
+.loaded .scroll-cue{animation:fade 1s 2s forwards}
+.scroll-cue i{position:relative;width:1px;height:38px;overflow:hidden;background:rgba(244,238,230,.25)}
+.scroll-cue i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:#F4EEE6;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+
+/* ---------- Collection grid (product-card style) ---------- */
+.collection{padding-bottom:6rem}
+.col-head{align-items:flex-end;margin-bottom:3.5rem}
+#colectie .grid{gap:3rem 1.2rem}
+.card:nth-child(2){margin-top:0}                 /* no staggered middle card */
+/* real dress photos inside the cards (fill the frame; the wrapper is a bit taller for the parallax effect) */
+.frame .pwrap img{width:100%;height:100%;object-fit:cover;display:block}
+.frame{aspect-ratio:2/3;border-radius:0;margin-bottom:1rem}
+/* Product name: small uppercase line with a thin rule above (like divine.ro) */
+.card h3{font-family:var(--sans);font-size:.76rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;margin-top:0;padding-top:.9rem;border-top:1px solid var(--line)}
+.card .meta{font-size:.64rem;margin-top:.25rem}
+
+/* ---------- Category tiles (two big images side by side) ---------- */
+.tiles-sec{padding:0 0 8rem}
+/* width limited by the screen HEIGHT (116vh for both tiles), so a whole tile fits in the window */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:calc(116vh + 1.2rem);margin:0 auto}
+.tile a{display:block}
+.tile .frame{aspect-ratio:4/5}
+.tile-foot{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.tile-foot h3{border:0;padding:0}
+.tile-foot span{font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);transition:transform .4s var(--out)}
+.tile:hover .tile-foot span{transform:translateX(4px)}
+
+/* ---------- ANIA Brides (photos of real brides) ---------- */
+/* 4 portrait photos in a row; placeholders with the Λ monogram until real photos are added */
+.brides-sec{padding:0 0 8rem}
+.brides{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.bride .ph{position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden}
+.bride img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
+.bride .tone{transition:transform 1.2s var(--out)}
+.bride:hover img,.bride:hover .tone{transform:scale(1.04)}
+.bride .ph span{position:relative;font-family:var(--didone);font-size:2.2rem;color:rgba(23,19,17,.22)}
+.bride figcaption{font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding-top:.8rem;margin-top:.8rem;border-top:1px solid var(--line)}
+@media (max-width:900px){.brides{grid-template-columns:1fr 1fr}}
+
+/* ---------- Instagram: latest posts ---------- */
+/* Laid out like an Instagram profile: header with round logo, then a 4-column portrait grid */
+.insta-sec{padding:7rem 0 6rem;border-top:1px solid var(--line)}
+.insta-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem;margin-bottom:3rem}
+.insta-head .eyebrow::before{display:none}
+.insta-wrap{width:min(940px,92vw);margin:0 auto}
+/* profile header */
+.ig-profile{display:flex;align-items:center;gap:2.6rem;padding:0 0 2.4rem 1rem;margin-bottom:2px;border-bottom:1px solid var(--line)}
+.ig-avatar{flex:none;width:120px;height:120px;border-radius:50%;background:#171311;display:grid;place-items:center;outline:1px solid var(--line);outline-offset:5px}
+.ig-avatar .logo{color:#F4EEE6}
+.ig-avatar .logo .top{font-size:.42rem}.ig-avatar .logo .of{font-size:.7rem}.ig-avatar .logo .word{font-size:1.5rem}
+.ig-info{text-align:left;min-width:0}
+.ig-top{display:flex;align-items:center;gap:.6rem 1.4rem;flex-wrap:wrap}
+.ig-top b{font-family:var(--serif);font-weight:400;font-size:1.3rem}
+.ig-follow{background:var(--espresso);color:var(--bone);font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.55rem 1.3rem;transition:background .3s}
+.ig-follow:hover{background:var(--wine)}
+.ig-name{font-weight:600;margin-top:.6rem}
+.ig-bio{font-size:.92rem;line-height:1.5;color:#3f3128}
+/* posts grid */
+.insta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.ig{position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;background:#E9E3DA}
+.ig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out),opacity .4s}
+.ig .tone{transition:transform 1.2s var(--out)}
+.ig:hover img,.ig:hover .tone{transform:scale(1.04)}
+.ig:hover img{opacity:.85}
+.ig span{position:relative;font-family:var(--didone);font-size:1.8rem;color:rgba(23,19,17,.22)}
+.ig-ico{position:absolute;top:.7rem;right:.7rem;width:22px;height:22px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+@media (max-width:900px){
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .insta-grid .ig:nth-child(n+7){display:none}   /* 3 per row: show 6 so the last row is full */
+}
+@media (max-width:520px){
+  .ig-profile{gap:1.4rem;padding-left:0}
+  .ig-avatar{width:84px;height:84px}
+  .ig-avatar .logo .top{font-size:.32rem}.ig-avatar .logo .of{font-size:.5rem}.ig-avatar .logo .word{font-size:1.05rem}
+  .insta-grid{gap:2px}
+}
+
+/* ---------- Booking: photo next to the form (src/photo-programare/programare.jpg) ---------- */
+.b2-panel img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+
+/* ---------- Booking: call button ---------- */
+.form-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.b2-card .btn.call{border-radius:0;padding:.9rem 1.6rem}
+
+/* ---------- Smaller type + smaller header logo (2nd pass) ---------- */
+body{font-size:15px}
+h2{font-size:clamp(1.5rem,2.8vw,2.4rem)}
+.eyebrow{font-size:.64rem}
+.btn{font-size:.66rem}
+.nav .links{font-size:.64rem}
+header .logo .top{font-size:.56rem}
+header .logo .of{font-size:.85rem}
+header .logo .word{font-size:1.9rem}
+.h2-title .t1{font-size:clamp(.75rem,1.5vw,1.1rem)}
+.h2-title .t2{font-size:clamp(1.1rem,2.3vw,1.7rem)}
+.h2-title .t3{font-size:clamp(3rem,7.5vw,6rem)}
+.faq summary{font-size:1.05rem}
+.faq .ans{font-size:.92rem}
+.b2-title{font-size:clamp(1.35rem,2vw,1.8rem)}
+.map-h{font-size:clamp(1.4rem,2.4vw,2.1rem)}
+.b2-lead,.col-head p{font-size:.88rem}
+.foot-big .logo .word{font-size:clamp(3rem,8vw,5.5rem)}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .nav{gap:1rem}
+  .menu-btn{grid-column:1;grid-row:1;justify-self:start}
+  .nav-r{display:none}                       /* the bottom bar (.mbar) handles call/booking */
+  .nav .links{gap:2rem;font-size:.9rem}
+  .only-m{display:inline}
+  header .logo .word{font-size:1.7rem}
+  header .logo .top{font-size:.5rem}header .logo .of{font-size:.76rem}   /* same proportions as the flying loader logo */
+}
+@media (max-width:600px){
+  .h2-panel{display:none}                       /* gown drawing overlapped the hero text on phones */
+}
+@media (max-width:520px){
+  .tiles{grid-template-columns:1fr}
+  /* phones: the 3 silhouettes become a row you swipe sideways (instead of 3 huge stacked cards) */
+  #colectie .grid{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-5vw;padding-right:5vw;scrollbar-width:none}
+  #colectie .grid::-webkit-scrollbar{display:none}
+  #colectie .card{flex:0 0 68%;scroll-snap-align:start}
+  .foot-sub{letter-spacing:.35em;padding-left:.35em;font-size:.75rem}
+  #colectie .card h3{font-size:.66rem;letter-spacing:.14em}
+  #colectie .frame .over{display:none}          /* hover text: no hover on phones */
+}
+
+/* Reduced motion: show the scroll cue without animating it */
+@media (prefers-reduced-motion:reduce){
+  .reveal h2{transform:none!important}
+  .scroll-cue{opacity:1!important}
+  .scroll-cue i::after{display:none}
+}
+
+/* ---------- Loading screen: the logo flies into the header ---------- */
+/* Same proportions as the header logo (HOUSE / of / ΛNIΛ), so it lands exactly on it */
+.loader .logo .top{font-size:calc(clamp(3.4rem,10vw,5.6rem)*.295)}
+.loader .logo .of{font-size:calc(clamp(3.4rem,10vw,5.6rem)*.447)}
+.loader .logo{transform-origin:center center}
+/* while flying: the screen no longer slides up; its background fades out instead */
+.loader.fly{transform:none!important;background:transparent;pointer-events:none;transition:background .7s .45s}
+.loader.fly .logo{transition:transform 1.2s cubic-bezier(.65,0,.25,1)}
+.loader.gone{display:none}
+.logo-flying header .logo{opacity:0!important;transition:none}
+
+/* ---------- FAQ grouped in categories (Programare și probă / Rochia / Practic) ---------- */
+.faq{border-top:0}
+.faq-cat{font-size:.62rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--wine);padding:3rem .2rem .4rem;border-bottom:1px solid var(--line)}
+.faq-cat:first-child{padding-top:0}
+
+/* ---------- Homepage: Shop preview (4 products + button) ---------- */
+.shop-teaser{padding:0 0 8rem}
+.shop-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.sp{display:block}
+.sp-img{position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden}
+.sp-img .tone{transition:transform 1.2s var(--out)}
+.sp:hover .sp-img .tone{transform:scale(1.04)}
+.sp-img svg.gown{height:80%}
+.sp.in .sp-img svg.gown{--draw:0;transition-delay:.4s}   /* line drawing animates in */
+.sp-ph{position:relative;font-family:var(--didone);font-size:2rem;color:rgba(23,19,17,.22)}
+.sp-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem .8rem;padding-top:.8rem;margin-top:.8rem;border-top:1px solid var(--line)}
+.sp-row h3{font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.sp-row span{font-size:.8rem;color:var(--stone)}
+@media (max-width:900px){.shop-row{grid-template-columns:1fr 1fr;gap:2rem .8rem}}

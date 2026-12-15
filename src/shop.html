@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Shop — House of ANIA</title>
+<meta name="description" content="Shop House of ANIA: ținute pentru cununia civilă și accesorii de mireasă. Cere prețul online. Atelier în Cluj-Napoca.">
+<link rel="canonical" href="https://ania-zeta.vercel.app/shop">
+<meta name="theme-color" content="#2A211B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="House of ANIA">
+<meta property="og:title" content="Shop — House of ANIA">
+<meta property="og:description" content="Ținute pentru cununia civilă și accesorii de mireasă. Atelier couture în Cluj-Napoca.">
+<meta property="og:url" content="https://ania-zeta.vercel.app/shop">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&family=GFS+Didot&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/o.css">
+<style>
+:root{--bone:#FDFCFA;--linen:#F6F2EC;--ink:#171311;--brown:#4A3426;--mute:#6B5A4E;--line:rgba(47,35,27,.16);
+--espresso:#171311;--wine:#4A3426;--stone:#8A847D;--amber:#4A3426;
+--didone:'GFS Didot','Didot',Georgia,serif;--didone-i:'Bodoni Moda','Didot',Georgia,serif;--serif:'Playfair Display',Georgia,serif;--body:'Cormorant Garamond',Georgia,serif;--light:'Cormorant Garamond',Georgia,serif;
+--ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,90vw);margin:0 auto}
+.label{font-size:.78rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--brown)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:#111}
+.logo span{display:block}
+.logo .top{font-family:var(--didone);letter-spacing:.42em;padding-left:.42em}
+.logo .of{font-family:var(--didone-i);font-style:italic;line-height:.85}
+.logo .word{font-family:var(--didone);letter-spacing:.04em;line-height:.95}
+.links{display:flex;gap:2.2rem;text-transform:uppercase}
+.links a{position:relative}
+.links>a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:currentColor;transition:width .4s}
+.links>a:hover::after{width:100%}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;width:30px;height:20px;position:relative;z-index:2}
+.menu-btn span{position:absolute;left:0;width:100%;height:1px;background:var(--espresso);transition:.4s}
+.menu-btn span:nth-child(1){top:4px}.menu-btn span:nth-child(2){top:14px}
+.menu-open .menu-btn span:nth-child(1){top:9px;transform:rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){top:9px;transform:rotate(-45deg)}
+.hero{padding:6rem 0 4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,8vw,6.4rem);line-height:1;letter-spacing:-.02em}
+.hero h1 em{color:var(--brown)}
+.hero p{max-width:34rem;font-size:1.2rem;color:#4e3d31}
+.hero .label,.hero h1,.hero p{opacity:0;transform:translateY(24px);animation:up 1.2s var(--out) forwards}
+.hero h1{animation-delay:.12s}.hero p{animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.filters{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:3.5rem}
+.filters button{position:relative;background:none;border:0;padding:0 0 1rem;font-family:var(--body);font-size:.86rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#7A6B5F;cursor:pointer;transition:color .3s;min-height:44px}
+.filters button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--brown);transform:scaleX(0);transition:transform .5s var(--out)}
+.filters button:hover,.filters button.on{color:var(--brown)}
+.filters button.on::after{transform:scaleX(1)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2.2rem;padding-bottom:7rem}
+.card{opacity:0;transform:translateY(40px);transition:opacity 1s var(--out),transform 1s var(--out)}
+.card.in{opacity:1;transform:none}
+.card.hide{display:none}
+.frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;margin-bottom:1.2rem;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease),transform .6s var(--out)}
+.card.in .frame{clip-path:inset(0)}
+.card:hover .frame{transform:translateY(-6px)}
+.tone{position:absolute;inset:0}
+.num{position:absolute;top:1rem;left:1.1rem;font-family:var(--didone);font-size:.9rem;letter-spacing:.2em;color:#8A7A6D}
+.tag{position:absolute;top:1rem;right:1rem;background:var(--bone);font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;border-radius:999px;color:var(--brown)}
+@property --draw{syntax:'<number>';inherits:true;initial-value:0}
+symbol path,symbol circle{stroke-dasharray:1;stroke-dashoffset:var(--draw)}
+svg.gown{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:82%;width:auto;--draw:1;transition:--draw 2.6s cubic-bezier(.45,.05,.2,1),transform 1s var(--out)}
+.card.in svg.gown{--draw:0;transition-delay:.5s}
+.card:hover svg.gown{transform:translateX(-50%) translateY(-8px)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2}
+.meta{font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#7A6B5F;margin:.2rem 0 1rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;z-index:0;display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border:1px solid var(--ink);border-radius:999px;font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:transparent;color:var(--ink);cursor:pointer;transition:color .4s,border-color .4s;min-height:44px}
+.btn::before{content:"";position:absolute;inset:0;background:var(--brown);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--bone);border-color:var(--brown)}
+.btn.solid{background:var(--ink);color:var(--bone)}
+.cta{background:#2A211B;color:#F4EEE6;text-align:center;padding:6rem 0}
+.cta h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.1;margin:1rem 0 2rem}
+.cta h2 em{color:#D9CDBF}
+.cta .label{color:#CDBFAE}
+.cta .btn{border-color:rgba(244,238,230,.6);color:#F4EEE6}
+.cta .btn::before{background:#F4EEE6}
+.cta .btn:hover{color:#2A211B}
+.cfoot{background:#120F0D;color:#d8ccbd;padding:4.5rem 0 2.5rem}
+.cfoot .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;font-size:1rem}
+.cfoot h5{font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:#D9CDBF;font-weight:600;margin-bottom:1rem}
+.cfoot p+p{margin-top:.3rem}
+.cfoot a:hover{color:var(--bone)}
+.cfoot .copy{margin-top:3.5rem;padding-top:1.6rem;border-top:1px solid rgba(243,238,230,.15);font-size:.82rem;letter-spacing:.14em;color:#9b8b7c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:1.2rem;background:rgba(23,19,17,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{background:var(--bone);width:min(520px,100%);padding:2.6rem 2.4rem;border-radius:6px;position:relative;transform:translateY(30px);transition:transform .6s var(--out);max-height:92vh;overflow:auto}
+.modal.open .sheet{transform:none}
+.close{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--ink)}
+.sheet h3{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.1;margin:.6rem 0 .6rem}
+.sheet p.lead{color:#5e4a3c;margin-bottom:1.6rem}
+.sheet .field{margin-bottom:1.2rem}
+.sheet .field label{display:block;font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--brown);margin-bottom:.3rem}
+.sheet .field input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(47,35,27,.35);padding:.5rem 0;font-family:var(--body);font-size:1.15rem;color:var(--ink);outline:none;border-radius:0}
+.sheet .field input:focus{border-color:var(--brown)}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:#5e4a3c;margin:1rem 0 1.6rem}
+.check input{margin-top:.35rem;accent-color:#4A3426;width:18px;height:18px}
+.check a{text-decoration:underline;text-underline-offset:3px}
+.done{display:none;text-align:center;padding:1rem 0}
+.done h3{margin-bottom:.8rem}
+.demo{display:inline-block;margin-top:1.2rem;font-size:.82rem;color:#7A6B5F;border:1px dashed #BFB3A6;padding:.5rem .9rem;border-radius:4px}
+.err{color:#8B3A2B;font-size:.9rem;min-height:1.2rem}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr 1fr;gap:2.4rem 1.2rem}.hero{padding:4rem 0 3rem}
+  .menu-btn{display:block}
+  .links{position:fixed;inset:0;background:var(--bone);color:var(--espresso);flex-direction:column;justify-content:center;align-items:center;gap:2rem;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .5s;z-index:1}
+  .menu-open .links{opacity:1;pointer-events:auto}
+  .page-head .logo{position:relative;z-index:2}
+  .cfoot .grid4{grid-template-columns:1fr 1fr}
+  .cfoot{padding-bottom:6rem}
+}
+@media (max-width:540px){.grid{grid-template-columns:1fr}.filters{gap:1.2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.hero .label,.hero h1,.hero p{opacity:1;transform:none}.frame{clip-path:none}svg.gown{--draw:0}}
+
+/* =========================================================
+   SHOP LAYOUT (inspired by the conceptoline.com product list)
+   Small centered title, a "FILTRE + / count" bar between two
+   thin lines, a wide 4-column grid, minimal product text.
+   These rules come last, so they override the ones above.
+   ========================================================= */
+body{font-size:15px}
+
+/* Header: links | centered logo | actions (same as the homepage) */
+.page-head .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem}
+.page-head .links{grid-column:1;grid-row:1;gap:1.8rem;font-size:.64rem;font-weight:600;letter-spacing:.16em}
+.page-head .logo{grid-column:2;grid-row:1}
+.page-head .logo .top{font-size:.56rem}.page-head .logo .of{font-size:.85rem}.page-head .logo .word{font-size:1.9rem}
+.nav-r{grid-column:3;grid-row:1;justify-self:end;display:flex;align-items:center;gap:1.6rem;font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.nav-r .btn{min-height:0;padding:.55rem 1.1rem;font-size:.6rem}
+.only-m{display:none}
+@media (max-width:1150px){.page-head .links{gap:1.2rem}}
+@media (max-width:1000px){.nav-r .contact{display:none}}
+@media (max-width:1100px){.page-head .links{gap:.9rem;letter-spacing:.1em}.nav-r{gap:.9rem}}
+
+/* Wider container than the rest of the site: almost edge to edge */
+.shop-wrap{width:calc(100% - 44px);max-width:1800px;margin:0 auto}
+
+/* Page title: small, centered, uppercase */
+.shop-title{text-align:center;padding:4.5rem 0 2.4rem}
+.shop-title h1{font-family:var(--body);font-size:.85rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase}
+.shop-title p{max-width:34rem;margin:.7rem auto 0;font-size:.9rem;color:var(--mute)}
+
+/* Bar with thin lines: "FILTRE +" on the left, number of models on the right */
+.shop-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.9rem 0;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.shop-bar button{background:none;border:0;padding:.3rem 0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+.shop-count{color:var(--stone)}
+
+/* Filter options: hidden until "FILTRE +" is clicked (JS adds .open) */
+.filters{display:none;justify-content:flex-start;gap:1.6rem;margin:0;padding-top:.6rem}
+.filters.open{display:flex}
+.filters button{font-size:.64rem;padding-bottom:.8rem}
+
+/* Video banner at the top of the shop */
+.shop-video{position:relative;height:min(62vh,620px);background:#2A211B;overflow:hidden}
+.shop-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Placeholder monogram on accessory cards (until photos are added) */
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--didone);font-size:2.4rem;color:rgba(23,19,17,.2)}
+.nav-r .cur{color:var(--brown);border-bottom:1px solid currentColor}
+
+/* Product grid: 4 columns */
+.grid{grid-template-columns:repeat(4,1fr);gap:4.5rem 2.2rem;padding:3.2rem 0 7rem}
+.frame{aspect-ratio:3/4;border-radius:0;margin-bottom:1rem}
+.card:hover .frame{transform:none}
+.num{display:none}
+/* Small white label in the top-left corner (like "NEW IN") */
+.tag{top:1.4rem;left:1.4rem;right:auto;border-radius:0;background:#fff;color:var(--ink);font-size:.58rem;padding:.45rem .85rem}
+
+/* Text under the image: name left, silhouette right, then small text actions */
+.card-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem}
+.card h3{font-family:var(--body);font-size:1rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.meta{margin:0;font-size:.9rem;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--ink)}
+.actions{gap:1.6rem;margin-top:.4rem}
+.actions .btn,.actions .btn.solid{min-height:32px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font-size:.62rem;letter-spacing:.2em}
+.actions .btn::before{display:none}
+.actions .btn:hover{color:var(--amber)}
+
+/* Smaller type in the dark call-to-action and footer */
+.cta h2{font-size:clamp(1.6rem,3vw,2.4rem)}
+.label{font-size:.66rem}
+.cfoot .grid4{font-size:.9rem}
+.cfoot h5{font-size:.66rem}
+.cfoot .copy{font-size:.72rem}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){
+  .page-head .nav{gap:1rem}
+  .menu-btn{grid-column:1;grid-row:1;justify-self:start}
+  .nav-r{display:none}
+  .only-m{display:inline}
+  .page-head .links{font-size:.9rem;gap:2rem}
+  .grid{grid-template-columns:1fr 1fr;gap:3rem 1rem}
+  .filters{flex-wrap:wrap;gap:.4rem 1.4rem}
+}
+@media (max-width:540px){.shop-video{height:48vh}.actions{flex-direction:column;align-items:flex-start;gap:0}.shop-wrap{width:calc(100% - 24px)}.card h3{font-size:.85rem}.meta{font-size:.8rem}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g-column" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M76 66 Q100 58 124 66 L119 120 Q100 128 81 120 Z"/><path pathLength="1" d="M81 120 Q78 200 72 300 Q68 370 62 418 L138 418 Q132 370 128 300 Q122 200 119 120"/><path pathLength="1" d="M100 128 L100 418" opacity=".35"/><path pathLength="1" d="M76 66 L66 120 L70 168 M124 66 L134 120 L130 168" opacity=".7"/></g></symbol>
+<symbol id="g-mermaid" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M72 62 L128 62 L120 120 Q100 126 80 120 Z"/><path pathLength="1" d="M80 120 Q74 190 84 250 Q88 280 80 300 Q50 360 26 418 L174 418 Q150 360 120 300 Q112 280 116 250 Q126 190 120 120"/><path pathLength="1" d="M84 300 Q70 360 58 418 M116 300 Q130 360 142 418 M100 300 L100 418" opacity=".35"/><path pathLength="1" d="M72 62 L58 140 M128 62 L142 140" opacity=".6"/></g></symbol>
+<symbol id="g-ball" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M74 66 Q100 76 126 66 L120 126 L100 136 L80 126 Z"/><path pathLength="1" d="M80 126 Q40 200 22 300 Q10 380 6 418 L194 418 Q190 380 178 300 Q160 200 120 126"/><path pathLength="1" d="M70 160 Q50 300 44 418 M100 136 L100 418 M130 160 Q150 300 156 418" opacity=".3"/><path pathLength="1" d="M74 66 Q56 80 52 112 Q50 140 60 150 M126 66 Q144 80 148 112 Q150 140 140 150" opacity=".6"/></g></symbol>
+<symbol id="g-aline" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M78 64 Q100 74 122 64 L118 122 Q100 128 82 122 Z"/><path pathLength="1" d="M78 64 Q60 76 54 120 Q52 150 60 160 M122 64 Q140 76 146 120 Q148 150 140 160" opacity=".6"/><path pathLength="1" d="M82 122 Q60 250 30 418 L170 418 Q140 250 118 122"/><path pathLength="1" d="M92 128 Q76 280 64 418 M108 128 Q124 280 136 418" opacity=".35"/></g></symbol>
+<symbol id="g-civil" viewBox="0 0 200 420"><g fill="none" stroke="#171311" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="30" r="13" pathLength="1"/><path pathLength="1" d="M94 43 L94 54 M106 43 L106 54"/><path pathLength="1" d="M70 64 Q100 58 130 64 L134 116 Q100 122 66 116 Z"/><path pathLength="1" d="M70 64 L56 150 M130 64 L144 150"/><path pathLength="1" d="M78 130 L122 130 L132 300 L68 300 Z"/><path pathLength="1" d="M86 300 L84 418 M114 300 L116 418" opacity=".7"/></g></symbol>
+</defs></svg>
+
+<header class="page-head">
+  <div class="wrap nav">
+    <a href="/" class="logo" aria-label="House of ANIA, pagina principală"><span class="top">HOUSE</span><span class="of">of</span><span class="word" aria-hidden="true">ΛNIΛ</span></a>
+    <nav class="links" id="links" aria-label="Principal">
+      <a href="/#despre">Despre noi</a>
+      <div class="dd" id="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="ddMenu">ANIA Bridal <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <div class="dd-menu" id="ddMenu">
+          <a href="/colectia-2027"><b>ANIA Bridal ’27<span class="new">Nou</span></b><small>Toate modelele, filtrate după siluetă</small></a>
+          <a href="/shop?f=civil"><b>Cununie civilă</b><small>Ținute pentru cununia civilă</small></a>
+        </div>
+      </div>
+      <a href="/#mirese">ANIA Brides</a>
+      <a href="/#intrebari">Întrebări</a>
+      <a href="/#locatie">Locație</a>
+      <a href="/shop" class="only-m">Shop</a>
+      <a href="/#programare" class="only-m">Programare</a>
+    </nav>
+    <!-- Right side of the header (desktop only) -->
+    <div class="nav-r">
+      <a href="/shop" class="cur" aria-current="page">Shop</a>
+      <a class="contact" href="/#locatie">Contact</a>
+      <a class="btn" href="/#programare">Programare</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Meniu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- VIDEO BANNER
+       Put a video file named shop.mp4 in the src/ folder and it plays here
+       (muted, looping). Until the file exists, the banner is hidden. -->
+  <section class="shop-video">
+    <video src="/shop.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.parentNode.hidden=true"></video>
+  </section>
+
+  <!-- Small centered title -->
+  <section class="shop-wrap shop-title">
+    <h1>Shop</h1>
+    <p>Ținute pentru cununia civilă și accesorii. Produsele de mai jos sunt exemple, fotografiile vor fi adăugate în curând.</p>
+  </section>
+
+  <section class="shop-wrap">
+    <!-- Bar: filter toggle (left) and number of models (right) -->
+    <div class="shop-bar">
+      <button type="button" id="fToggle" aria-expanded="false" aria-controls="filters">Filtre <span id="fState">+</span></button>
+      <span class="shop-count" id="fCount">8 produse</span>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrează după siluetă">
+      <button class="on" data-f="all" role="tab" aria-selected="true">Toate</button>
+      <button data-f="civil" role="tab" aria-selected="false">Cununie civilă</button>
+      <button data-f="accesorii" role="tab" aria-selected="false">Accesorii</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card" data-cat="civil"><div class="frame"><div class="tone" style="background:#E6DFD6"></div><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-civil"/></svg></div><div class="card-row"><h3>Ținută civilă 01</h3><div class="meta">Cununie civilă</div></div><div class="actions"><button class="btn solid" data-price="Ținută civilă 01">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="civil"><div class="frame"><div class="tone" style="background:#ECE8E2"></div><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-column"/></svg></div><div class="card-row"><h3>Ținută civilă 02</h3><div class="meta">Cununie civilă</div></div><div class="actions"><button class="btn solid" data-price="Ținută civilă 02">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="civil"><div class="frame"><div class="tone" style="background:#E2DBD2"></div><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-civil"/></svg></div><div class="card-row"><h3>Ținută civilă 03</h3><div class="meta">Cununie civilă</div></div><div class="actions"><button class="btn solid" data-price="Ținută civilă 03">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="civil"><div class="frame"><div class="tone" style="background:#EFEBE5"></div><svg class="gown" viewBox="0 0 200 420" aria-hidden="true"><use href="#g-column"/></svg></div><div class="card-row"><h3>Ținută civilă 04</h3><div class="meta">Cununie civilă</div></div><div class="actions"><button class="btn solid" data-price="Ținută civilă 04">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="accesorii"><div class="frame"><div class="tone" style="background:#E9E3DA"></div><span class="ph">Λ</span><span class="tag">Accesorii</span></div><div class="card-row"><h3>Accesoriu 01</h3><div class="meta">Accesorii</div></div><div class="actions"><button class="btn solid" data-price="Accesoriu 01">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="accesorii"><div class="frame"><div class="tone" style="background:#DED5CA"></div><span class="ph">Λ</span><span class="tag">Accesorii</span></div><div class="card-row"><h3>Accesoriu 02</h3><div class="meta">Accesorii</div></div><div class="actions"><button class="btn solid" data-price="Accesoriu 02">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="accesorii"><div class="frame"><div class="tone" style="background:#ECE8E2"></div><span class="ph">Λ</span><span class="tag">Accesorii</span></div><div class="card-row"><h3>Accesoriu 03</h3><div class="meta">Accesorii</div></div><div class="actions"><button class="btn solid" data-price="Accesoriu 03">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+      <article class="card" data-cat="accesorii"><div class="frame"><div class="tone" style="background:#E6DFD6"></div><span class="ph">Λ</span><span class="tag">Accesorii</span></div><div class="card-row"><h3>Accesoriu 04</h3><div class="meta">Accesorii</div></div><div class="actions"><button class="btn solid" data-price="Accesoriu 04">Cere prețul</button><a class="btn" href="/#programare">Programează proba</a></div></article>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="label">Doar cu programare</div>
+      <h2>Rochia potrivită<br><em>se descoperă pe viu.</em></h2>
+      <a class="btn" href="/#programare">Programează o probă →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="cfoot">
+  <div class="wrap">
+    <div class="grid4">
+      <div><h5>Atelier</h5><p>Str. Bobâlnei 43<br>Cluj-Napoca<br>Doar cu programare</p></div>
+      <div><h5>Contact</h5><p><a href="tel:+40744155767">0744 155 767</a></p><p><a href="https://www.instagram.com/houseofania_/" target="_blank" rel="noopener">Instagram @houseofania_</a></p></div>
+      <div><h5>ANIA Bridal</h5><p><a href="/colectia-2027">ANIA Bridal ’27</a></p><p><a href="/shop?f=civil">Cununie civilă</a></p><p><a href="/#mirese">ANIA Brides</a></p></div>
+      <div><h5>Programare</h5><p><a href="/#programare">Programează o vizită</a></p><p><a href="/#despre">Despre noi</a></p><p><a href="/#intrebari">Întrebări frecvente</a></p></div>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> House of ANIA · Rochii de mireasă · Cluj-Napoca</span><a href="/confidentialitate">Politica de confidențialitate</a></div>
+  </div>
+</footer>
+<nav class="mbar" id="mbar" aria-label="Contact rapid"><a href="tel:+40744155767">Sună</a><a class="solid" href="/#programare">Programează</a></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="close" id="mClose" aria-label="Închide">×</button>
+    <form id="pForm" novalidate>
+      <div class="label" id="mDress">Model 01</div>
+      <h3 id="mTitle">Cere prețul</h3>
+      <p class="lead">Lasă-ne numele și adresa de e-mail. Îți trimitem prețul automat, în câteva minute.</p>
+      <div class="field"><label for="pName">Nume</label><input id="pName" autocomplete="name" required></div>
+      <div class="field"><label for="pEmail">E-mail</label><input id="pEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="pDate">Data nunții (opțional)</label><input id="pDate" type="month"></div>
+      <label class="check"><input type="checkbox" id="pOk"> <span>Sunt de acord ca datele mele să fie folosite pentru a primi prețul, conform <a href="/confidentialitate" target="_blank">politicii de confidențialitate</a>.</span></label>
+      <div class="err" id="pErr" aria-live="polite"></div>
+      <button class="btn solid" type="submit">Trimite-mi prețul →</button>
+    </form>
+    <div class="done" id="pDone" aria-live="polite">
+      <div class="label">Mulțumim</div>
+      <h3>Verifică-ți e-mailul</h3>
+      <p>Prețul pentru <b id="dDress">Model 01</b> a fost trimis la <b id="dEmail"></b>.</p>
+      <span class="demo">Demo: în versiunea finală e-mailul se trimite automat.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('menuBtn').onclick=()=>document.body.classList.toggle('menu-open');
+document.querySelectorAll('#links > a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu-open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card').forEach((c,i)=>{c.style.transitionDelay=(i%4)*0.12+'s';io.observe(c)});
+// "Filtre +" opens/closes the filter options
+const fPanel=document.getElementById('filters'),fToggle=document.getElementById('fToggle');
+const setPanel=open=>{fPanel.classList.toggle('open',open);fToggle.setAttribute('aria-expanded',open);document.getElementById('fState').textContent=open?'−':'+'};
+fToggle.addEventListener('click',()=>setPanel(!fPanel.classList.contains('open')));
+// After each filter click: update the "9 modele" count
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  const n=document.querySelectorAll('.card:not(.hide)').length;
+  document.getElementById('fCount').textContent=n+(n===1?' produs':' produse');
+  if(b.dataset.f!=='all')setPanel(true);   // keep the panel open when a filter is active
+}));
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});
+  b.classList.add('on');b.setAttribute('aria-selected','true');
+  const f=b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>{
+    const show=f==='all'||c.dataset.cat===f;
+    c.classList.toggle('hide',!show);
+    if(show){c.classList.remove('in');c.style.transitionDelay='0s';requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')))}
+  });
+}));
+const modal=document.getElementById('modal'),form=document.getElementById('pForm'),done=document.getElementById('pDone');
+let dress='';
+document.querySelectorAll('[data-price]').forEach(b=>b.addEventListener('click',()=>{
+  dress=b.dataset.price;document.getElementById('mDress').textContent=dress;
+  form.reset();form.style.display='';done.style.display='none';document.getElementById('pErr').textContent='';
+  modal.classList.add('open');setTimeout(()=>document.getElementById('pName').focus(),300);
+}));
+const close=()=>modal.classList.remove('open');
+document.getElementById('mClose').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('pName').value.trim(),m=document.getElementById('pEmail').value.trim(),ok=document.getElementById('pOk').checked;
+  const err=document.getElementById('pErr');
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Completează numele și o adresă de e-mail validă.';return}
+  if(!ok){err.textContent='Bifează acordul GDPR ca să-ți putem trimite prețul.';return}
+  document.getElementById('dDress').textContent=dress;document.getElementById('dEmail').textContent=m;
+  form.style.display='none';done.style.display='block';
+});
+</script>
+<script src="/o.js"></script>
+</body>
+</html>

@@ -1,27 +1,28 @@
+/* Font + size overrides on top of a.css. Sizes reduced for a finer, more editorial look. */
 :root{--sans:'Cormorant Garamond',Georgia,serif}
-body{font-family:var(--sans);font-size:18px;font-weight:400;line-height:1.6}
-.eyebrow{font-size:.82rem;font-weight:600;letter-spacing:.26em}
-.links{font-size:.86rem;font-weight:600;letter-spacing:.18em}
-.btn{font-size:.86rem;font-weight:600;letter-spacing:.2em}
-.field label{font-size:.76rem;font-weight:600}
-.card .meta{font-size:.8rem;font-weight:600}
-.h2-top{font-size:.8rem;font-weight:500}
-.h2-row{font-size:.78rem;font-weight:500}
-.slots button{font-size:1rem}
-.b2-lead,.col-head p,.step p{font-size:1.05rem}
-.form-foot small{font-size:.9rem}
-.map-info li{font-size:1.02rem}
-.map-info li span:first-child{font-size:.78rem;font-weight:600}
-.imap-card small{font-size:.72rem;font-weight:600}
-.imap-card span{font-size:.95rem}
-.imap-btn{font-size:.78rem;font-weight:600}
-.foot-grid{font-size:1rem}
-.foot-grid h5{font-size:.76rem;font-weight:600}
+body{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.6}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.26em}
+.links{font-size:.72rem;font-weight:600;letter-spacing:.18em}
+.btn{font-size:.72rem;font-weight:600;letter-spacing:.2em}
+.field label{font-size:.66rem;font-weight:600}
+.card .meta{font-size:.7rem;font-weight:600}
+.h2-top{font-size:.68rem;font-weight:500}
+.h2-row{font-size:.66rem;font-weight:500}
+.slots button{font-size:.9rem}
+.b2-lead,.col-head p,.step p{font-size:.95rem}
+.form-foot small{font-size:.8rem}
+.map-info li{font-size:.92rem}
+.map-info li span:first-child{font-size:.66rem;font-weight:600}
+.imap-card small{font-size:.64rem;font-weight:600}
+.imap-card span{font-size:.85rem}
+.imap-btn{font-size:.68rem;font-weight:600}
+.foot-grid{font-size:.9rem}
+.foot-grid h5{font-size:.66rem;font-weight:600}
 .foot-grid p+p{margin-top:.3rem}
-.copy{font-size:.82rem}
-.thanks span{font-family:var(--sans)!important;font-size:1rem!important}
+.copy{font-size:.72rem}
+.thanks span{font-family:var(--sans)!important;font-size:.9rem!important}
 .ctabs{display:flex;gap:2.4rem;border-bottom:1px solid var(--line);margin:-1.5rem 0 3rem}
-.ctabs button{position:relative;background:none;border:0;padding:0 0 1rem;font-family:var(--sans);font-size:.86rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);cursor:pointer;transition:color .4s}
+.ctabs button{position:relative;background:none;border:0;padding:0 0 1rem;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);cursor:pointer;transition:color .4s}
 .ctabs button::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--out) .3s}
 .ctabs button.on{color:var(--wine)}
 .ctabs.in button.on::after{transform:scaleX(1)}
@@ -39,9 +40,9 @@ body{font-family:var(--sans);font-size:18px;font-weight:400;line-height:1.6}
 .dd-menu a{display:block;padding:.75rem .9rem;transition:background .3s}
 .dd-menu a::after{display:none}
 .dd-menu a:hover,.dd-menu a:focus-visible{background:#F3EDE5}
-.dd-menu b{display:block;font-family:var(--serif);font-weight:400;font-size:1.2rem;line-height:1.2}
-.dd-menu small{display:block;font-size:.9rem;color:var(--stone);margin-top:.15rem}
-.dd-menu .new{display:inline-block;margin-left:.5rem;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);background:var(--wine);padding:.15rem .45rem;border-radius:99px;vertical-align:middle}
+.dd-menu b{display:block;font-family:var(--serif);font-weight:400;font-size:1.05rem;line-height:1.2}
+.dd-menu small{display:block;font-size:.8rem;color:var(--stone);margin-top:.15rem}
+.dd-menu .new{display:inline-block;margin-left:.5rem;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--bone);background:var(--wine);padding:.15rem .45rem;border-radius:99px;vertical-align:middle}
 .links .cur{color:var(--wine)}
 @media (max-width:900px){
   .dd{display:flex;flex-direction:column;align-items:center}
@@ -51,17 +52,22 @@ body{font-family:var(--sans);font-size:18px;font-weight:400;line-height:1.6}
   .dd.open .dd-menu{max-height:220px;transform:none}
   .dd-menu a{padding:.6rem}
   .dd-menu small{display:none}
+  /* submenu items look like small, lighter menu items (not big serif titles) */
+  .dd-menu a{padding:.5rem}
+  .dd-menu b{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--stone)}
+  .dd-menu .new{font-size:.5rem;padding:.1rem .4rem;margin-left:.4rem}
+  .dd.open .dd-menu{margin-top:.6rem}
 }
 
 /* FAQ */
 .faq-sec{padding:2rem 0 8rem}
 .faq{max-width:860px;margin:3.5rem auto 0;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.5rem .2rem;font-family:var(--serif);font-size:1.35rem;line-height:1.3;min-height:44px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.5rem .2rem;font-family:var(--serif);font-size:1.15rem;line-height:1.3;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";flex:none;font-family:var(--light);font-size:2rem;line-height:1;color:var(--amber);transition:transform .45s var(--out)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq .ans{color:#5e4a3c;padding:0 .2rem 1.6rem;max-width:62ch;font-size:1.1rem}
+.faq .ans{color:#5e4a3c;padding:0 .2rem 1.6rem;max-width:62ch;font-size:.98rem}
 .faq details[open] .ans{animation:ans .5s var(--out)}
 @keyframes ans{from{opacity:0;transform:translateY(-6px)}}
 .faq-head{text-align:center}
@@ -73,7 +79,7 @@ body{font-family:var(--sans);font-size:18px;font-weight:400;line-height:1.6}
 @media (max-width:900px){
   .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bone);border-top:1px solid var(--line);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.6rem;transform:translateY(105%);transition:transform .5s var(--out)}
   .mbar.on{transform:none}
-  .mbar a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;font-size:.84rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--espresso)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--espresso)}
   .mbar a.solid{background:#2A211B;color:var(--bone);border-color:#2A211B}
   footer{padding-bottom:6rem}
 }
@@ -84,16 +90,16 @@ body{font-family:var(--sans);font-size:18px;font-weight:400;line-height:1.6}
 .page-head .logo .top{font-size:.66rem}.page-head .logo .of{font-size:1rem}.page-head .logo .word{font-size:2.2rem}
 .page-head .links{color:var(--espresso)}
 .legal{max-width:760px;margin:0 auto;padding:5rem 0 6rem}
-.legal h1{font-size:clamp(2.4rem,5vw,3.6rem);margin:1rem 0 .6rem}
-.legal h2{font-size:1.7rem;margin:2.6rem 0 .6rem}
-.legal p,.legal li{color:#4e3d31;font-size:1.12rem}
+.legal h1{font-size:clamp(2rem,4vw,3rem);margin:1rem 0 .6rem}
+.legal h2{font-size:1.4rem;margin:2.6rem 0 .6rem}
+.legal p,.legal li{color:#4e3d31;font-size:1rem}
 .legal ul{padding-left:1.2rem;display:grid;gap:.5rem}
 .legal a{text-decoration:underline;text-underline-offset:3px}
 .nf{min-height:100vh;display:grid;place-items:center;text-align:center;background:#2A211B;color:#F4EEE6;padding:2rem}
 .nf .logo{color:#F4EEE6}
 .nf .logo .top{font-size:1rem}.nf .logo .of{font-size:1.5rem}.nf .logo .word{font-size:clamp(3.6rem,10vw,6rem)}
 .nf h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:2.2rem 0 .8rem}
-.nf p{color:#CDBFAE;max-width:40ch;margin:0 auto 2.2rem;font-size:1.1rem}
+.nf p{color:#CDBFAE;max-width:40ch;margin:0 auto 2.2rem;font-size:1rem}
 .nf .btn{border-color:rgba(244,238,230,.6);color:#F4EEE6}
 .nf .btn::before{background:#F4EEE6}
 .nf .btn:hover{color:#2A211B}
